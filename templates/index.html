@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAG Document Q&A System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">
+                    <span class="icon">📚</span>
+                    RAG Document Q&A System
+                </h1>
+                <p class="subtitle">Ask questions about your documents using AI-powered Retrieval-Augmented Generation</p>
+            </div>
+        </header>
+
+        <!-- Main Content Area - Side by Side Layout -->
+        <div class="main-content-wrapper">
+            <!-- Main Chat Area - Left Side -->
+            <main class="chat-container">
+            <div class="chat-messages" id="chatMessages">
+                <div class="welcome-message">
+                    <div class="welcome-icon">👋</div>
+                    <h2>Welcome to RAG Q&A System</h2>
+                    <p>I can help you understand and answer questions about your documents. Try asking:</p>
+                    <ul class="example-questions">
+                        <li>"What is mobile policy?"</li>
+                        <li>"Can you summarize the document?"</li>
+                        <li>"What are the key points about recruitment?"</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="input-container">
+                <div class="input-wrapper">
+                    <textarea 
+                        id="questionInput" 
+                        placeholder="Ask a question about the document..." 
+                        rows="1"
+                        class="question-input"
+                    ></textarea>
+                    <button id="sendButton" class="send-button" title="Send message">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                </div>
+                <div class="input-footer">
+                    <span class="hint">Press Enter to send, Shift+Enter for new line</span>
+                </div>
+            </div>
+            </main>
+
+            <!-- Document Upload Section - Right Side -->
+            <aside class="document-upload-section">
+                <div class="upload-header">
+                    <h3>📄 Upload Document</h3>
+                </div>
+                <div class="upload-content" id="uploadContent">
+                    <div class="upload-options">
+                        <div class="upload-option">
+                            <label for="fileUpload" class="upload-label">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="17 8 12 3 7 8"></polyline>
+                                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                                </svg>
+                                <span>Upload File (PDF, Word)</span>
+                            </label>
+                            <input type="file" id="fileUpload" accept=".pdf,.doc,.docx" style="display: none;">
+                            <div class="file-info" id="fileInfo"></div>
+                        </div>
+                        <div class="upload-divider">
+                            <span>OR</span>
+                        </div>
+                        <div class="upload-option">
+                            <label for="urlInput" class="upload-label">Enter Document URL</label>
+                            <div class="url-input-wrapper">
+                                <input type="url" id="urlInput" placeholder="https://example.com/document.pdf" class="url-input">
+                                <button id="loadUrlButton" class="load-button">Load</button>
+                            </div>
+                        </div>
+                    </div>
+                    <button id="processDocumentButton" class="process-button" disabled>Process Document</button>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Powered by <strong>LangChain</strong>, <strong>OpenAI GPT</strong>, and <strong>ChromaDB</strong></p>
+        </footer>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        <p id="loadingText">Processing your question...</p>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
+
